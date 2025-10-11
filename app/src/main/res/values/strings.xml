@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">JnuExperiment2025</string>
     <string name="textview">TextView</string>
+    <string name="hello_zhuhai">hello_ZhuHai</string>
+    <string name="hello_jnu">Hello JNU</string>
+    <string name="textview_label">TextView</string>
 </resources>
