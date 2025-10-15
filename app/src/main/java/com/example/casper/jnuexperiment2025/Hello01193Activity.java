@@ -1,68 +1,76 @@
 package com.example.casper.jnuexperiment2025;
 
+
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.TextView;
-
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.constraintlayout.widget.ConstraintSet;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import android.widget.Toast;
 
 public class Hello01193Activity extends AppCompatActivity {
+
+    // 成员变量：保存用户点击的数字，初始为空
+    private String clickedNumber = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        // 加载布局文件（和上面的布局对应）
         setContentView(R.layout.activity_hello01193);
-        TextView tv = findViewById(R.id.textview_hello_zhuhai);
-        // 2. 修改文本为hello_jnu（引用字符串资源）
-        tv.setText(R.string.hello_jnu);
 
-        // 步骤5：动态添加Button
-        // 1. 获取根布局（这里用你的根布局id：main）
-        ConstraintLayout mainLayout = findViewById(R.id.main);  // 注意这里改了id
+        // ========== 1. 绑定10个数字按钮 ==========
+        bindNumberButton(R.id.buttonview_number_0, "0");
+        bindNumberButton(R.id.buttonview_number_1, "1");
+        bindNumberButton(R.id.buttonview_number_2, "2");
+        bindNumberButton(R.id.buttonview_number_3, "3");
+        bindNumberButton(R.id.buttonview_number_4, "4");
+        bindNumberButton(R.id.buttonview_number_5, "5");
+        bindNumberButton(R.id.buttonview_number_6, "6");
+        bindNumberButton(R.id.buttonview_number_7, "7");
+        bindNumberButton(R.id.buttonview_number_8, "8");
+        bindNumberButton(R.id.buttonview_number_9, "9");
 
-        // 2. 创建Button
-        Button clickButton = new Button(this);
-        clickButton.setText("Click it");  // 按钮文本
-        clickButton.setId(View.generateViewId());  // 生成唯一id（必须）
+        // ========== 2. 绑定Remove按钮（弹窗确认清除） ==========
+        Button removeButton = findViewById(R.id.buttonview_remove);
+        removeButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // 弹出AlertDialog
+                new AlertDialog.Builder(Hello01193Activity.this)
+                        .setTitle(R.string.dialog_title)  // 标题用资源
+                        .setMessage(R.string.dialog_message)  // 内容用资源
+                        .setPositiveButton(R.string.dialog_confirm, (dialog, which) -> {
+                            // 点击“OK”：清空数字
+                            clickedNumber = "";
+                        })
+                        .setNegativeButton(R.string.dialog_cancel, null)  // 点击“Cancel”：不操作
+                        .show();  // 显示弹窗
+            }
+        });
 
-        // 3. 设置Button宽高参数
-        ConstraintLayout.LayoutParams params = new ConstraintLayout.LayoutParams(
-                ConstraintLayout.LayoutParams.WRAP_CONTENT,
-                ConstraintLayout.LayoutParams.WRAP_CONTENT
-        );
-        clickButton.setLayoutParams(params);
+        // ========== 3. 绑定Input按钮（Toast显示结果） ==========
+        Button inputButton = findViewById(R.id.buttonview_input);
+        inputButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // 替换Toast文本的占位符 %s 为 clickedNumber
+                String toastText = getString(R.string.toast_input, clickedNumber);
+                Toast.makeText(Hello01193Activity.this, toastText, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
 
-        // 4. 添加Button到根布局
-        mainLayout.addView(clickButton);
-
-        // 5. 设置Button的位置约束（水平居中，垂直在TextView下方与底部之间）
-        ConstraintSet constraintSet = new ConstraintSet();
-        constraintSet.clone(mainLayout);  // 复制当前布局约束
-
-        // 水平居中：左右对齐根布局
-        constraintSet.connect(clickButton.getId(), ConstraintSet.LEFT, mainLayout.getId(), ConstraintSet.LEFT);
-        constraintSet.connect(clickButton.getId(), ConstraintSet.RIGHT, mainLayout.getId(), ConstraintSet.RIGHT);
-
-        // 垂直位置：顶部对齐TextView底部，底部对齐根布局底部，垂直居中（bias=0.5）
-        constraintSet.connect(clickButton.getId(), ConstraintSet.TOP, tv.getId(), ConstraintSet.BOTTOM);
-        constraintSet.connect(clickButton.getId(), ConstraintSet.BOTTOM, mainLayout.getId(), ConstraintSet.BOTTOM);
-        constraintSet.setVerticalBias(clickButton.getId(), 0.5f);  // 垂直方向居中分布
-
-        // 应用约束
-        constraintSet.applyTo(mainLayout);
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+    // 封装：给数字按钮设置点击事件（避免重复写代码）
+    private void bindNumberButton(int buttonId, String number) {
+        Button button = findViewById(buttonId);
+        button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // 点击时，把数字拼接到 clickedNumber 里
+                clickedNumber += number;
+            }
         });
     }
 }

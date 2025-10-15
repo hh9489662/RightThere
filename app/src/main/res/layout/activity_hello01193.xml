@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -7,13 +8,91 @@
     android:layout_height="match_parent"
     tools:context=".Hello01193Activity">
 
-    <TextView
-        android:id="@+id/textview_hello_zhuhai"
+    <TableLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/hello_zhuhai"
+        android:stretchColumns="*"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- 第一行：1、2、3 -->
+        <TableRow>
+            <Button
+                android:id="@+id/buttonview_number_1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/button_1" />
+            <Button
+                android:id="@+id/buttonview_number_2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/button_2" />
+            <Button
+                android:id="@+id/buttonview_number_3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/button_3" />
+        </TableRow>
+
+        <!-- 第二行：4、5、6 -->
+        <TableRow>
+            <Button
+                android:id="@+id/buttonview_number_4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/button_4" />
+            <Button
+                android:id="@+id/buttonview_number_5"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/button_5" />
+            <Button
+                android:id="@+id/buttonview_number_6"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/button_6" />
+        </TableRow>
+
+        <!-- 第三行：7、8、9 -->
+        <TableRow>
+            <Button
+                android:id="@+id/buttonview_number_7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/button_7" />
+            <Button
+                android:id="@+id/buttonview_number_8"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/button_8" />
+            <Button
+                android:id="@+id/buttonview_number_9"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/button_9" />
+        </TableRow>
+
+        <!-- 第四行：0、Remove、Input -->
+        <TableRow>
+            <Button
+                android:id="@+id/buttonview_number_0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/button_0" />
+            <Button
+                android:id="@+id/buttonview_remove"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/button_remove" />
+            <Button
+                android:id="@+id/buttonview_input"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/button_input" />
+        </TableRow>
+
+    </TableLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>
