@@ -1,41 +1,124 @@
-package com.example.casper.jnuexperiment2025; // 这行必须加，且和你的项目包名一致
+package com.example.casper.jnuexperiment2025;
 
+import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.MenuItem;
+import android.widget.Toast;
+
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
 import java.util.ArrayList;
 import java.util.List;
-
+import java.util.Locale;
 
 public class Hello01193Activity extends AppCompatActivity {
+    private RecyclerView mRecyclerView;
+    private RecyclerViewBookAdapter mAdapter;
+    private List<Book> mBookList;
+    private int mCurrentLongClickPos = -1;
 
+    private final ActivityResultLauncher<Intent> editBookLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            new ActivityResultCallback<>() { // 使用菱形语法
+                @Override
+                public void onActivityResult(ActivityResult result) {
+                    if (result.getResultCode() == RESULT_OK) {
+                        Intent data = result.getData();
+                        if (data != null) {
+                            String title = data.getStringExtra(BookEditActivity.KEY_TITLE);
+                            double price = data.getDoubleExtra(BookEditActivity.KEY_PRICE, 0.0);
+                            int position = data.getIntExtra(BookEditActivity.KEY_POSITION, -1);
 
+                            if (position == -1) {
+                                int insertPos = (mCurrentLongClickPos >= 0) ? mCurrentLongClickPos + 1 : 0;
+                                mBookList.add(insertPos, new Book(title, price, R.drawable.book_no_name));
+                                mAdapter.notifyItemInserted(insertPos);
+                                Toast.makeText(Hello01193Activity.this, "新增图书成功", Toast.LENGTH_SHORT).show();
+                            } else {
+                                mBookList.set(position, new Book(title, price, R.drawable.book_no_name));
+                                mAdapter.notifyItemChanged(position);
+                                Toast.makeText(Hello01193Activity.this, "修改图书成功", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    }
+                }
+            }
+    );
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // 加载布局（对应activity_hello01193.xml）
         setContentView(R.layout.activity_hello01193);
 
+        mBookList = getInitialBookList();
 
-        // 改为局部变量
-        RecyclerView mRecyclerView = findViewById(R.id.recycler_view_my_books);
+        mRecyclerView = findViewById(R.id.recycler_view_my_books);
         mRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-
-        List<Book> bookList = getListBooks();
-        // 改为局部变量
-        RecyclerViewBookAdapter mAdapter = new RecyclerViewBookAdapter(bookList);
+        mAdapter = new RecyclerViewBookAdapter(mBookList);
         mRecyclerView.setAdapter(mAdapter);
+
+        mAdapter.setOnItemLongClickListener(position -> {
+            mCurrentLongClickPos = position;
+        });
+
+        registerForContextMenu(mRecyclerView);
     }
 
-    // 提供图书数据的方法：返回List<Book>
-    private List<Book> getListBooks() {
+    private List<Book> getInitialBookList() {
         List<Book> books = new ArrayList<>();
-        // 添加实验要求的三本书（资源ID对应drawable中的图片）
-        books.add(new Book("无名之书", R.drawable.book_no_name));
-        books.add(new Book("软件项目管理案例教程（第3版）", R.drawable.book_2));
-        books.add(new Book("信息安全数学基础（第2版）", R.drawable.book_1));
+        books.add(new Book("无名之书", 19.9, R.drawable.book_no_name));
+        books.add(new Book("软件项目管理案例教程（第3版）", 49.9, R.drawable.book_2));
+        books.add(new Book("信息安全数学基础（第2版）", 59.9, R.drawable.book_1));
         return books;
+    }
+
+    @Override
+    public boolean onContextItemSelected(MenuItem item) {
+        int menuId = item.getItemId();
+
+        if (menuId == R.id.menu_update || menuId == R.id.menu_delete) {
+            if (mCurrentLongClickPos < 0 || mCurrentLongClickPos >= mBookList.size()) {
+                Toast.makeText(this, "未选中有效图书", Toast.LENGTH_SHORT).show();
+                return true;
+            }
+        }
+
+        if (menuId == R.id.menu_add) {
+            Intent intent = new Intent(this, BookEditActivity.class);
+            intent.putExtra(BookEditActivity.KEY_POSITION, -1);
+            editBookLauncher.launch(intent);
+            return true;
+        } else if (menuId == R.id.menu_update) {
+            Book currentBook = mBookList.get(mCurrentLongClickPos);
+            Intent intent = new Intent(this, BookEditActivity.class);
+            intent.putExtra(BookEditActivity.KEY_TITLE, currentBook.getTitle());
+            intent.putExtra(BookEditActivity.KEY_PRICE, currentBook.getPrice());
+            intent.putExtra(BookEditActivity.KEY_POSITION, mCurrentLongClickPos);
+            editBookLauncher.launch(intent);
+            return true;
+        } else if (menuId == R.id.menu_delete) {
+            Book currentBook = mBookList.get(mCurrentLongClickPos);
+            new AlertDialog.Builder(this)
+                    .setTitle("确认删除")
+                    .setMessage("是否删除《" + currentBook.getTitle() + "》？")
+                    .setPositiveButton("是", (dialog, which) -> {
+                        mBookList.remove(mCurrentLongClickPos);
+                        mAdapter.notifyItemRemoved(mCurrentLongClickPos);
+                        mCurrentLongClickPos = -1;
+                        Toast.makeText(Hello01193Activity.this, "删除图书成功", Toast.LENGTH_SHORT).show();
+                    })
+                    .setNegativeButton("否", null)
+                    .show();
+            return true;
+        }
+
+        return super.onContextItemSelected(item);
     }
 }

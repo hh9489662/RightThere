@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     tools:context=".ImageViewActivity">
 
-    <!-- 显示图片的ImageView -->
+    <!-- 显示图片的ImageView（原有ID：image_view_funny，保持不变） -->
     <ImageView
         android:id="@+id/image_view_funny"
         android:layout_width="300dp"
@@ -28,7 +28,8 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@id/button_next"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"/>
+        app:layout_constraintHorizontal_bias="0.5"
+        android:layout_marginBottom="60dp"/> <!-- 增加底部边距，避免贴底 -->
 
     <!-- 下一个按钮 -->
     <Button
@@ -39,6 +40,8 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toEndOf="@id/button_previous"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"/>
+        app:layout_constraintHorizontal_bias="0.5"
+        android:layout_marginBottom="60dp"
+        android:layout_marginStart="20dp"/> <!-- 增加按钮间距，避免重叠 -->
 
 </androidx.constraintlayout.widget.ConstraintLayout>

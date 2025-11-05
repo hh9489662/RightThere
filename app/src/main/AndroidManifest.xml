@@ -22,6 +22,9 @@
         <activity
             android:name=".ImageViewActivity"
             android:exported="true" />
+        <activity
+            android:name=".BookEditActivity"
+            android:exported="false" /> <!-- 不需要外部启动，exported设为false -->
 
     </application>
 

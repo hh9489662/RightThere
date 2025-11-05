@@ -26,4 +26,9 @@
     <!-- Toast文本（带占位符 %s） -->
     <string name="toast_input">You have input number %s</string>
     <string name="book_cover_desc">图书封面</string>
+    <string name="image_desc">图书封面大图</string>
+
+    <string name="hint_book_title">请输入书名</string>
+    <string name="hint_book_price">请输入价格（如：29.9）</string>
+    <string name="btn_confirm">确认</string>
 </resources>
