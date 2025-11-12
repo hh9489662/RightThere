@@ -10,6 +10,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.casper.jnuexperiment2025.dataop.Book;
+
 import java.util.List;
 import java.util.Locale;
 
@@ -63,7 +65,6 @@ public class RecyclerViewBookAdapter extends RecyclerView.Adapter<RecyclerViewBo
         Book currentBook = mBookList.get(position);
         holder.bookCover.setImageResource(currentBook.getCoverResourceId());
         holder.bookName.setText(currentBook.getTitle());
-        // 指定Locale，避免本地化问题
         holder.bookPrice.setText(String.format(Locale.getDefault(), "¥%.2f", currentBook.getPrice()));
 
         holder.itemView.setOnLongClickListener(v -> {

@@ -9,7 +9,9 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class BookEditActivity extends AppCompatActivity {
+import com.example.casper.jnuexperiment2025.dataop.Book;
+
+public class BookDetailsActivity extends AppCompatActivity {
     public static final String KEY_TITLE = "book_title";
     public static final String KEY_PRICE = "book_price";
     public static final String KEY_POSITION = "book_position";
@@ -17,7 +19,7 @@ public class BookEditActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_book_edit);
+        setContentView(R.layout.activity_book_details);
 
         EditText etTitle = findViewById(R.id.et_book_title);
         EditText etPrice = findViewById(R.id.et_book_price);
@@ -49,7 +51,7 @@ public class BookEditActivity extends AppCompatActivity {
             try {
                 price = Double.parseDouble(priceStr);
             } catch (NumberFormatException e) {
-                Toast.makeText(this, "价格格式错误", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "价格格式错啦", Toast.LENGTH_SHORT).show();
                 return;
             }
 

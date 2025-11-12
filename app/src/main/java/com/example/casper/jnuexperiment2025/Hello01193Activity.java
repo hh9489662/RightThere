@@ -14,9 +14,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.casper.jnuexperiment2025.dataop.Book;
+import com.example.casper.jnuexperiment2025.dataop.BookDataManager;
+
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class Hello01193Activity extends AppCompatActivity {
     private RecyclerView mRecyclerView;
@@ -24,17 +26,17 @@ public class Hello01193Activity extends AppCompatActivity {
     private List<Book> mBookList;
     private int mCurrentLongClickPos = -1;
 
-    private final ActivityResultLauncher<Intent> editBookLauncher = registerForActivityResult(
+    private final ActivityResultLauncher<Intent> detailsLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
-            new ActivityResultCallback<>() { // 使用菱形语法
+            new ActivityResultCallback<ActivityResult>() {
                 @Override
                 public void onActivityResult(ActivityResult result) {
                     if (result.getResultCode() == RESULT_OK) {
                         Intent data = result.getData();
                         if (data != null) {
-                            String title = data.getStringExtra(BookEditActivity.KEY_TITLE);
-                            double price = data.getDoubleExtra(BookEditActivity.KEY_PRICE, 0.0);
-                            int position = data.getIntExtra(BookEditActivity.KEY_POSITION, -1);
+                            String title = data.getStringExtra(BookDetailsActivity.KEY_TITLE);
+                            double price = data.getDoubleExtra(BookDetailsActivity.KEY_PRICE, 0.0);
+                            int position = data.getIntExtra(BookDetailsActivity.KEY_POSITION, -1);
 
                             if (position == -1) {
                                 int insertPos = (mCurrentLongClickPos >= 0) ? mCurrentLongClickPos + 1 : 0;
@@ -46,6 +48,8 @@ public class Hello01193Activity extends AppCompatActivity {
                                 mAdapter.notifyItemChanged(position);
                                 Toast.makeText(Hello01193Activity.this, "修改图书成功", Toast.LENGTH_SHORT).show();
                             }
+
+                            BookDataManager.saveBooks(mBookList, Hello01193Activity.this);
                         }
                     }
                 }
@@ -57,7 +61,11 @@ public class Hello01193Activity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_hello01193);
 
-        mBookList = getInitialBookList();
+        mBookList = BookDataManager.loadBooks(this);
+        if (mBookList.isEmpty()) {
+            mBookList = getInitialBookList();
+            BookDataManager.saveBooks(mBookList, this);
+        }
 
         mRecyclerView = findViewById(R.id.recycler_view_my_books);
         mRecyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -91,17 +99,17 @@ public class Hello01193Activity extends AppCompatActivity {
         }
 
         if (menuId == R.id.menu_add) {
-            Intent intent = new Intent(this, BookEditActivity.class);
-            intent.putExtra(BookEditActivity.KEY_POSITION, -1);
-            editBookLauncher.launch(intent);
+            Intent intent = new Intent(this, BookDetailsActivity.class);
+            intent.putExtra(BookDetailsActivity.KEY_POSITION, -1);
+            detailsLauncher.launch(intent);
             return true;
         } else if (menuId == R.id.menu_update) {
             Book currentBook = mBookList.get(mCurrentLongClickPos);
-            Intent intent = new Intent(this, BookEditActivity.class);
-            intent.putExtra(BookEditActivity.KEY_TITLE, currentBook.getTitle());
-            intent.putExtra(BookEditActivity.KEY_PRICE, currentBook.getPrice());
-            intent.putExtra(BookEditActivity.KEY_POSITION, mCurrentLongClickPos);
-            editBookLauncher.launch(intent);
+            Intent intent = new Intent(this, BookDetailsActivity.class);
+            intent.putExtra(BookDetailsActivity.KEY_TITLE, currentBook.getTitle());
+            intent.putExtra(BookDetailsActivity.KEY_PRICE, currentBook.getPrice());
+            intent.putExtra(BookDetailsActivity.KEY_POSITION, mCurrentLongClickPos);
+            detailsLauncher.launch(intent);
             return true;
         } else if (menuId == R.id.menu_delete) {
             Book currentBook = mBookList.get(mCurrentLongClickPos);
@@ -112,7 +120,9 @@ public class Hello01193Activity extends AppCompatActivity {
                         mBookList.remove(mCurrentLongClickPos);
                         mAdapter.notifyItemRemoved(mCurrentLongClickPos);
                         mCurrentLongClickPos = -1;
-                        Toast.makeText(Hello01193Activity.this, "删除图书成功", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, "删除图书成功", Toast.LENGTH_SHORT).show();
+
+                        BookDataManager.saveBooks(mBookList, Hello01193Activity.this);
                     })
                     .setNegativeButton("否", null)
                     .show();
