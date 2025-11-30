@@ -32,15 +32,16 @@ android {
 }
 
 dependencies {
-
+    // 用版本目录的依赖，避免重复
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)
     implementation(libs.constraintlayout)
     implementation("androidx.recyclerview:recyclerview:1.4.0")
-    implementation("com.google.android.material:material:1.13.0")
+    implementation("com.tencent.map:tencent-map-vector-sdk:4.2.8")
+
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
-
 }

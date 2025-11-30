@@ -2,19 +2,28 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.example.casper.jnuexperiment2025">
 
-    <!-- 允许APP联网 -->
+    <!-- 地图必要权限 -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
 
     <application
+        android:name=".DemoApplication"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.JnuExperiment2025"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="true"
+        android:requestLegacyExternalStorage="true">
 
-        <!-- 主入口页面 -->
+        <!-- 腾讯地图Key配置（保留你的Key） -->
+        <meta-data
+            android:name="TencentMapSDK"
+            android:value="DVGBZ-ZBWCB-YBUUC-NS5VG-BDFV3-5EBN5"/>
+
+        <!-- 主入口Activity -->
         <activity
             android:name=".MainTabActivity"
             android:exported="true">
@@ -24,17 +33,13 @@
             </intent-filter>
         </activity>
 
-        <!-- 图书列表页面 -->
+        <!-- 其他Activity -->
         <activity
             android:name=".Hello01193Activity"
             android:exported="false" />
-
-        <!-- 图书详情页面 -->
         <activity
             android:name=".BookDetailsActivity"
             android:exported="false" />
-
-        <!-- 图片查看页面 -->
         <activity
             android:name=".ImageViewActivity"
             android:exported="false" />
