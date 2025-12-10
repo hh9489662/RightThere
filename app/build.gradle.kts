@@ -39,6 +39,8 @@ dependencies {
     implementation(libs.constraintlayout)
     implementation("androidx.recyclerview:recyclerview:1.4.0")
     implementation("com.tencent.map:tencent-map-vector-sdk:4.2.8")
+    implementation("com.google.code.gson:gson:2.10.1")
+
 
 
     testImplementation(libs.junit)
